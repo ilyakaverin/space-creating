@@ -1,15 +1,10 @@
 # creating space
 
-A static page: a pixel heart on a black background.
+A static HTML page with a pixel heart on a black background, animated with CSS. No JavaScript, service workers, frameworks, dependencies, backend or build step.
 
-- No JavaScript, framework, dependencies, build or backend.
-- The original 32×32 PNG is embedded in the HTML to avoid a separate image request. The original favicon files are preserved separately.
-- The CSS animation respects reduced-motion preferences.
-- The local IBM BIOS font is available in `public/fonts/` but is not preloaded or requested by the page while there is no text using it.
+The original IBM BIOS font is preserved in `public/fonts/` and is not requested until used by visible text.
 
 ## Run locally
-
-Serve the public directory with any static HTTP server, for example:
 
 ```sh
 python3 -m http.server 3000 --directory public
@@ -19,8 +14,6 @@ Open http://localhost:3000.
 
 ## Deploy
 
-Vercel serves `public/` directly using `vercel.json`. No install or build step is required.
+Vercel serves `public/` directly using `vercel.json`, without install or build steps.
 
-`public/service-worker.js` is temporarily retained at its historical URL to unregister workers from earlier PWA versions. The page does not register or load it.
-
-The former Next.js and passkey backend remain in Git history. The static site does not use the database. Existing database resources and Vercel environment variables can be removed separately after verifying the new deployment and deciding whether any stored data must be retained.
+The previous application remains in Git history. External database resources and environment variables are not used by this site and are not deleted by this migration. Previously installed service workers may remain in returning visitors' browsers until removed there.
