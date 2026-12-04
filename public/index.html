@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>creating space</title>
+  <link rel="icon" href="/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <style>
+    @font-face {
+      font-family: "IBM BIOS";
+      src: url("/fonts/WebPlus_IBM_BIOS.woff") format("woff");
+      font-display: swap;
+    }
+
+    html {
+      color-scheme: dark;
+      background: #000;
+      font-family: "IBM BIOS", monospace;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+    }
+
+    .heart {
+      display: block;
+      image-rendering: pixelated;
+      animation: pulse 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <img class="heart" src="data:image/png;base64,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" width="32" height="32" alt="">
+</body>
+</html>
